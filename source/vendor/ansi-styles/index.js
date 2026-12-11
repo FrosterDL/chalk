@@ -235,7 +235,11 @@ function assembleStyles() {
 				// eslint-disable-next-line no-bitwise
 				let result = 30 + ((Math.round(blue) << 2) | (Math.round(green) << 1) | Math.round(red));
 
-				if (value === 2) {
+				// Promote to the bright variant when the strongest channel is at
+				// least 3/4 intensity. Requiring exactly 2 (full intensity) made
+				// bright unreachable for the grayscale ramp, whose brightest
+				// shade is 238/255, and for cube colors peaking at 4/5.
+				if (value >= 1.5) {
 					result += 60;
 				}
 
